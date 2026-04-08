@@ -1,0 +1,42 @@
+body{
+    
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction:column;     /* Aline todos los elementos uno de bajo de otro */
+    height: 10px;
+    justify-content: center;    /* Centra verticalmente */
+    align-items: center;        /* Centra horizontalmente */
+    min-height: 60vh;          /* Ocupa todo el alto de la pantalla */
+    text-align: center;
+    background-color: rgba(185, 185, 185, 0.822);
+
+}
+
+
+h1{
+
+    color: slateblue;
+    font-family: Arial, Helvetica, sans-serif; /* Cambia el tipo de la letra */
+    font-size: 2.5rem;
+
+}
+
+
+input{
+
+    height: 40px;
+    text-align: center;
+    border-radius: 3px;
+    border:none;
+    outline: none;
+}
+
+
+button{
+
+    font-family: Arial, Helvetica, sans-serif; /* Cambia el tipo de la letra */
+    font-size: 1.2rem;
+    
+    
+}

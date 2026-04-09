@@ -1,0 +1,65 @@
+# Inicialización rápida para este repositorio Laravel
+
+Después de clonar el repositorio, ejecute estos pasos para preparar el entorno de desarrollo:
+
+## 1. Instalar dependencias
+```bash
+composer install
+npm install
+```
+
+## 2. Configurar entorno
+```bash
+# Copiar el archivo de entorno de ejemplo
+cp .env.example .env
+
+# Generar la clave de la aplicación
+php artisan key:generate
+
+# Crear la base de datos SQLite (si no existe)
+touch database/database.sqlite
+```
+
+## 3. Ejecutar migraciones
+```bash
+php artisan migrate
+```
+
+## 4. Construir assets frontend
+```bash
+npm run build
+```
+
+## 5. Iniciar servidores de desarrollo
+```bash
+# En una terminal:
+composer run dev
+# Esto iniciará: Laravel dev server, queue worker, log watcher y Vite
+```
+
+## Comandos útiles adicionales
+
+### Testing
+```bash
+composer run test
+```
+
+### Migraciones
+```bash
+php artisan migrate:rollback    # Deshacer última migración
+php artisan migrate:fresh       # Resetear base de datos y volver a migrar
+```
+
+### Cola
+```bash
+php artisan queue:listen --tries=1 --timeout=0
+```
+
+### Caché
+```bash
+php artisan cache:clear
+php artisan config:cache
+php artisan route:cache
+```
+
+> Nota: Este proyecto requiere PHP 8.2+ y utiliza SQLite por defecto para la base de datos.

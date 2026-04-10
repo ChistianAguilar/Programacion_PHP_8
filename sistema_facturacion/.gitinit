@@ -1,65 +1,101 @@
-# Inicialización rápida para este repositorio Laravel
+# Inicialización rápida para este repositorio (Docker)
 
 Después de clonar el repositorio, ejecute estos pasos para preparar el entorno de desarrollo:
 
-## 1. Instalar dependencias
+## Requisitos
+- Docker >= 20.x
+- Docker Compose >= 2.x
+- Puertos 8080 y 3308 disponibles
+
+## Pasos de configuración
+
+### 1. Verificar estructura
 ```bash
-composer install
-npm install
+# Verificar que existan los archivos necesarios
+ls -la docker-compose.yml
+ls -la Dockerfile
+ls -la nginx/conf.d/app.conf
+ls -la sistema_facturacion/.env.docker
 ```
 
-## 2. Configurar entorno
+### 2. Construir y levantar contenedores
 ```bash
-# Copiar el archivo de entorno de ejemplo
-cp .env.example .env
-
-# Generar la clave de la aplicación
-php artisan key:generate
-
-# Crear la base de datos SQLite (si no existe)
-touch database/database.sqlite
+cd /home/christian/Mi-Curso-PHP
+docker-compose build --no-cache app
+docker-compose up -d
 ```
 
-## 3. Ejecutar migraciones
+### 3. Esperar a que MySQL esté listo
 ```bash
-php artisan migrate
+sleep 15
+docker-compose ps  # Verificar que mysql muestre "Up"
 ```
 
-## 4. Construir assets frontend
+### 4. Fix de permisos
 ```bash
-npm run build
+docker-compose exec --user root app chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
 ```
 
-## 5. Iniciar servidores de desarrollo
+### 5. Ejecutar migraciones
 ```bash
-# En una terminal:
-composer run dev
-# Esto iniciará: Laravel dev server, queue worker, log watcher y Vite
+docker-compose exec app php artisan migrate
 ```
 
-## Comandos útiles adicionales
-
-### Testing
+### 6. Limpiar caché
 ```bash
-composer run test
+docker-compose exec app php artisan config:clear
+docker-compose exec app php artisan view:clear
+docker-compose exec app php artisan cache:clear
 ```
 
-### Migraciones
+### 7. Verificar funcionamiento
 ```bash
-php artisan migrate:rollback    # Deshacer última migración
-php artisan migrate:fresh       # Resetear base de datos y volver a migrar
+curl -s -o /dev/null -w "%{http_code}" http://localhost:8080
+# Debe devolver: 200
 ```
 
-### Cola
+## Comandos útiles
+
+### Iniciar el proyecto
 ```bash
-php artisan queue:listen --tries=1 --timeout=0
+docker-compose up -d
 ```
 
-### Caché
+### Ver logs
 ```bash
-php artisan cache:clear
-php artisan config:cache
-php artisan route:cache
+docker-compose logs -f
 ```
 
-> Nota: Este proyecto requiere PHP 8.2+ y utiliza SQLite por defecto para la base de datos.
+### Detener el proyecto
+```bash
+docker-compose down
+```
+
+### Reiniciar después de cambios
+```bash
+docker-compose build --no-cache app && docker-compose up -d
+```
+
+### Ejecutar migraciones
+```bash
+docker-compose exec app php artisan migrate
+```
+
+### Resetear base de datos
+```bash
+docker-compose exec app php artisan migrate:fresh
+```
+
+### Acceso al contenedor
+```bash
+docker-compose exec app bash
+```
+
+## Notas
+- La aplicación estará disponible en http://localhost:8080
+- MySQL está disponible en localhost:3308
+- Usuario MySQL: laraveluser / laravelpassword
+- Base de datos: laravel
+
+## Para más información
+Ver SETUP.md para guía detallada de solución de problemas.
